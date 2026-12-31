@@ -47,9 +47,20 @@
   const SNOOZE_KEY = "floatDemo.buySnoozeUntil";
 
   const MODELS = [
-    { id: "sonnet-4.5", label: "Float Max · Sonnet 4.5", desc: "Balanced reasoning for contracts & GST" },
-    { id: "gpt-4.1", label: "GPT-4.1 (BYOK)", desc: "Fast structured fleet quotes & tables" },
-    { id: "gemini-2.5", label: "Gemini 2.5 Pro (BYOK)", desc: "Long-context audits & CSV ingestion" },
+    { id: "claude-sonnet-5-6", label: "Claude Sonnet 5.6", desc: "Anthropic · 1M ctx · Best speed & reasoning balance ($2/$10)" },
+    { id: "claude-opus-5-6", label: "Claude Opus 5.6", desc: "Anthropic · 1M ctx · Deep agentic coding & contracts ($4/$20)" },
+    { id: "claude-fable-5-2", label: "Claude Fable 5.2", desc: "Anthropic · 1M ctx · Long-horizon flagship reasoning ($8/$40)" },
+    { id: "claude-haiku-5-5", label: "Claude Haiku 5.5", desc: "Anthropic · 1M ctx · Ultra-fast routing & triage ($0.10/$0.50)" },
+    { id: "gpt-6.3-astra", label: "GPT-6.3 Astra (BYOK)", desc: "OpenAI · 1.1M ctx · Flagship deep reasoning ($8/$40)" },
+    { id: "gpt-6.2-sol", label: "GPT-6.2 Sol (BYOK)", desc: "OpenAI · 1.05M ctx · Balanced fleet & GST workflows ($2/$10)" },
+    { id: "gpt-6.1-terra", label: "GPT-6.1 Terra (BYOK)", desc: "OpenAI · 1.05M ctx · Fast visual & tool-use tier ($1/$5)" },
+    { id: "gpt-6-luna", label: "GPT-6 Luna (BYOK)", desc: "OpenAI · 1.05M ctx · High-volume budget tier ($0.10/$0.50)" },
+    { id: "gemini-4-carbon", label: "Gemini 4 Carbon (BYOK)", desc: "Google · 1.05M ctx · Flagship heavy reasoning ($4/$20)" },
+    { id: "gemini-4-neon", label: "Gemini 4 Neon (BYOK)", desc: "Google · 1.05M ctx · Fast mid-tier reasoning ($3/$15)" },
+    { id: "gemini-4-hydrogen", label: "Gemini 4 Hydrogen (BYOK)", desc: "Google · 1.05M ctx · Everyday coding & agents ($1.50/$7.50)" },
+    { id: "gemini-3.8-flash", label: "Gemini 3.8 Flash (BYOK)", desc: "Google · 1M ctx · Fast multimodal workhorse ($1.50/$7.50)" },
+    { id: "groq-gpt-oss-120b", label: "GPT-OSS 120B (Groq LPU)", desc: "Groq · 131K ctx · Ultra-fast open-weight LPU ($0.33/$0.71)" },
+    { id: "openrouter-auto", label: "OpenRouter Auto (BYOK)", desc: "OpenRouter · Dynamic multi-provider routing" },
     { id: "ollama-local", label: "Ollama · Llama 3.1 8B (Offline)", desc: "100% local offline runtime on office PC" }
   ];
 
@@ -123,7 +134,7 @@
   // State
   const state = {
     theme: loadStorage("floatDemo.theme", null) || "light",
-    model: loadStorage("floatDemo.model", "sonnet-4.5"),
+    model: loadStorage("floatDemo.model", "claude-sonnet-5-6"),
     harnessOn: true,
     sidebarCollapsed: false,
     threads: loadStorage("floatDemo.threads", []),
