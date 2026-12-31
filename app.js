@@ -4,20 +4,20 @@
  * - Realistic streaming replies + collapsible Thinking trace + Abort/Stop
  * - Full 6-tab Enterprise Operations Hub (exact integer-paise GST math)
  * - Idle Purchase Popup (STRICTLY inactive + NO AI thinking/streaming/sending)
- *   with "Buy Float" (formal mailto: ₹18,00,000 forever) & "Not Now"
+ *   with "Buy Float" (formal mailto: ₹21,00,000 forever) & "Not Now"
  */
 
 (function () {
   "use strict";
 
   const BUY_EMAIL = "info.novaforge.2026@gmail.com";
-  const BUY_SUBJECT = "Purchase Inquiry: Float Enterprise Max Perpetual License (₹18,00,000)";
+  const BUY_SUBJECT = "Purchase Inquiry: Float Enterprise Max Perpetual License (₹21,00,000)";
   const BUY_BODY = [
     "Dear NovaForge Team,",
     "",
     "I hope this message finds you well.",
     "",
-    "After exploring the Float Enterprise Max interactive demo, we would like to formally purchase a perpetual (lifetime, forever) license of Float Enterprise Max for our car rental company at the agreed one-time price of ₹18,00,000 (eighteen lakh rupees).",
+    "After exploring the Float Enterprise Max interactive demo, we would like to formally purchase a perpetual (lifetime, forever) license of Float Enterprise Max for our car rental company at the agreed one-time price of ₹21,00,000 (twenty-one lakh rupees).",
     "",
     "Please share the proforma GST invoice, software license certificate details, and onboarding schedule for our counter PCs and Branch LAN server.",
     "",
