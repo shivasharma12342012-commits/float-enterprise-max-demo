@@ -36,11 +36,15 @@
   const BUY_MAILTO =
     `mailto:${BUY_EMAIL}?subject=${encodeURIComponent(BUY_SUBJECT)}&body=${encodeURIComponent(BUY_BODY)}`;
 
-  // Default 30s idle timeout; supports ?idle=<seconds> (min 3s) for testing
+  // Default 4 minutes (240,000 ms) of complete inactivity; supports ?idle=<seconds> (min 3s) for testing
   const urlParams = new URLSearchParams(window.location.search);
+  const hasCustomIdle = urlParams.has("idle");
   const customIdleSec = Number(urlParams.get("idle"));
   const IDLE_TIMEOUT_MS =
-    Number.isFinite(customIdleSec) && customIdleSec >= 3 ? customIdleSec * 1000 : 30000;
+    hasCustomIdle && Number.isFinite(customIdleSec) && customIdleSec >= 3
+      ? customIdleSec * 1000
+      : 4 * 60 * 1000;
+  const SNOOZE_KEY = "floatDemo.buySnoozeUntil";
 
   const MODELS = [
     { id: "sonnet-4.5", label: "Float Max · Sonnet 4.5", desc: "Balanced reasoning for contracts & GST" },
@@ -143,6 +147,8 @@
 
     // Idle popup state
     idleTimer: null,
+    lastActivityAt: Date.now(),
+    buySnoozeUntil: hasCustomIdle ? 0 : Number(loadStorage(SNOOZE_KEY, 0)) || 0,
     buyModalOpen: false,
     lastFocusedEl: null,
     recording: false,
@@ -230,17 +236,31 @@
     clearIdleTimer();
     if (state.buyModalOpen) return;
     if (isAiBusy()) return;
+    const now = Date.now();
+    const sinceActivity = now - state.lastActivityAt;
+    const idleRemaining = Math.max(0, IDLE_TIMEOUT_MS - sinceActivity);
+    const snoozeRemaining = Math.max(0, state.buySnoozeUntil - now);
+    const delay = Math.max(idleRemaining, snoozeRemaining);
+    if (delay <= 0) {
+      // Never pop synchronously without a fresh check; guard with 1 full idle interval if stale
+      state.lastActivityAt = now;
+      state.idleTimer = setTimeout(scheduleIdlePopup, IDLE_TIMEOUT_MS);
+      return;
+    }
     state.idleTimer = setTimeout(() => {
-      // Double-check at trigger instant: must be completely idle and AI must be silent
-      if (state.buyModalOpen || isAiBusy() || document.hidden) {
+      const checkNow = Date.now();
+      const stillActive = checkNow - state.lastActivityAt < IDLE_TIMEOUT_MS - 50;
+      const stillSnoozed = checkNow < state.buySnoozeUntil - 50;
+      if (state.buyModalOpen || isAiBusy() || document.hidden || stillActive || stillSnoozed) {
         scheduleIdlePopup();
         return;
       }
       openBuyModal();
-    }, IDLE_TIMEOUT_MS);
+    }, delay);
   }
 
   function recordUserActivity() {
+    state.lastActivityAt = Date.now();
     if (state.buyModalOpen) return;
     scheduleIdlePopup();
   }
@@ -260,9 +280,14 @@
   }
 
   function closeBuyModal() {
+    clearIdleTimer();
     const scrim = $("buy-scrim");
     scrim.hidden = true;
     state.buyModalOpen = false;
+    const now = Date.now();
+    state.lastActivityAt = now;
+    state.buySnoozeUntil = now + IDLE_TIMEOUT_MS;
+    if (!hasCustomIdle) saveStorage(SNOOZE_KEY, state.buySnoozeUntil);
     if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === "function") {
       try { state.lastFocusedEl.focus(); } catch {}
     }
@@ -775,6 +800,7 @@
     state.aiThinking = false;
     state.aiStreaming = false;
     state.aiSending = false;
+    state.lastActivityAt = Date.now();
     updateStatusChip();
     scheduleIdlePopup();
   }
@@ -880,9 +906,10 @@
             });
             saveStorage("floatDemo.threads", state.threads);
             state.aiStreaming = false;
+            state.lastActivityAt = Date.now();
             updateStatusChip();
             scrollStageToBottom();
-            // AI is completely done — start fresh idle countdown
+            // AI is completely done — start fresh 4-minute idle countdown
             scheduleIdlePopup();
             return;
           }
