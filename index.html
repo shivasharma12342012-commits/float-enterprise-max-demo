@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Float Enterprise Max — Interactive Demo · NovaForge</title>
+  <meta name="description" content="Interactive demo of Float Enterprise Max by NovaForge: calm editorial fleet chat, 6-tab Enterprise Operations Hub, exact GST/TDS math, FASTag matching, DPDP tools, Harness² guardrails, and offline-ready local workflows." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#FAF9F5" id="theme-color-meta" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self';" />
+  <link rel="icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" href="assets/float-logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell" id="shell">
+    <!-- Mobile backdrop for sidebar -->
+    <div class="scrim" id="sidebar-scrim" hidden></div>
+
+    <!-- Collapsible Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+      <div class="sidebar-head">
+        <a href="#new" class="brand" id="brand-home" aria-label="Float Enterprise Max home">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="assets/float-logo.png" alt="" width="24" height="24" />
+          </span>
+          <span class="brand-name">Float</span>
+          <span class="brand-edition">Enterprise Max</span>
+        </a>
+        <button type="button" class="icon-btn sidebar-close-mobile" id="sidebar-close-mobile" aria-label="Close sidebar">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-primary">
+        <button type="button" class="nav-new-btn" id="new-chat-btn">
+          <span class="nav-new-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+          <span>New chat</span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Sections">
+        <button type="button" class="nav-row" data-open-ops="fleet">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Ops Hub</span>
+          <span class="nav-meta" id="ops-alert-count">3 alerts</span>
+        </button>
+        <button type="button" class="nav-row" data-open-ops="bookings">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>Bookings &amp; late fee</span>
+        </button>
+        <button type="button" class="nav-row" data-open-ops="money">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><rect x="2" y="3" width="20" height="18" rx="2"/></svg>
+          <span>GST &amp; FASTag matcher</span>
+        </button>
+        <button type="button" class="nav-row" data-open-ops="customers">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Customers &amp; DPDP</span>
+        </button>
+        <button type="button" class="nav-row" data-open-ops="dashboard">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v-4M12 15V7M17 15v-6"/></svg>
+          <span>Owner command</span>
+        </button>
+        <button type="button" class="nav-row" id="open-audit-drawer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Audit trail &amp; MCP</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section-label">Recents</div>
+      <div class="sidebar-recents" id="recent-list" role="list"></div>
+
+      <div class="sidebar-footer">
+        <div class="profile-row">
+          <div class="avatar" aria-hidden="true">NF</div>
+          <div class="profile-meta">
+            <span class="profile-name">Demo Rental Agency</span>
+            <span class="profile-sub">Owner · 3 branches</span>
+          </div>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch light or dark theme" title="Switch theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+        </div>
+        <button type="button" class="footer-license-link" id="open-buy-modal-link">
+          <span>Own forever — ₹18,00,000 one-time</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Chat Stage -->
+    <main class="main" id="main-stage">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn" id="sidebar-toggle" aria-label="Toggle sidebar" aria-expanded="true" title="Toggle sidebar (Ctrl+B)">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+          </button>
+          <span class="topbar-title" id="topbar-title">New chat</span>
+        </div>
+
+        <div class="topbar-right">
+          <span class="local-pill" id="activity-status" title="Local demo status">
+            <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+            <span id="status-label">Local demo · 64 workers</span>
+          </span>
+          <button type="button" class="topbar-ops-btn" id="topbar-ops-btn">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>Enterprise Ops Hub</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Conversation Area -->
+      <section class="stage-scroll" id="stage-scroll" aria-label="Chat workspace">
+        <!-- Claude-inspired centered New Chat state -->
+        <div class="empty-state" id="empty-state">
+          <div class="greeting-block">
+            <div class="greeting-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+                <rect x="4" y="4" width="24" height="24" rx="7" fill="currentColor" fill-opacity="0.1"/>
+                <path d="M10 12h12M10 16h8M10 20h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="22.5" cy="19.5" r="2.2" fill="currentColor"/>
+              </svg>
+            </div>
+            <h1 class="greeting-title" id="greeting-title">Ready at the dispatch desk</h1>
+          </div>
+
+          <!-- Composer mounts inside empty-state initially, then docks bottom during chat -->
+          <div class="composer-slot" id="composer-home-slot">
+            <div class="composer-card" id="composer-card">
+              <div class="slash-popover" id="slash-popover" role="listbox" aria-label="Slash commands" hidden></div>
+
+              <div class="attachment-strip" id="attachment-strip" hidden></div>
+
+              <textarea
+                id="chat-input"
+                rows="1"
+                placeholder="How can Float help run your fleet today?"
+                aria-label="Message Float Enterprise Max"
+                autocomplete="off"
+                spellcheck="true"
+              ></textarea>
+
+              <div class="composer-bar">
+                <div class="composer-left">
+                  <button type="button" class="icon-btn composer-tool" id="attach-btn" title="Attach CSV, booking log, or photo" aria-label="Attach file">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                  </button>
+                  <input type="file" id="file-input" accept=".csv,.xlsx,.pdf,.docx,.txt,.json,image/*" multiple hidden />
+
+                  <button type="button" class="composer-chip" id="harness-toggle" aria-pressed="true" title="Toggle Harness² verification and secret scan">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <span>Harness²</span>
+                  </button>
+
+                  <button type="button" class="composer-chip" id="slash-btn" title="Open commands (/)" aria-label="Commands">
+                    <span class="mono-key">/</span>
+                    <span>Tools</span>
+                  </button>
+                </div>
+
+                <div class="composer-right">
+                  <div class="model-picker">
+                    <button type="button" class="model-btn" id="model-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="model-menu">
+                      <span id="model-label">Float Max · Sonnet 4.5</span>
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="model-menu" id="model-menu" role="menu" hidden></div>
+                  </div>
+
+                  <button type="button" class="icon-btn composer-tool" id="mic-btn" title="Dictate message" aria-label="Dictate message">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg>
+                  </button>
+
+                  <button type="button" class="send-btn" id="send-btn" aria-label="Send message" disabled>
+                    <svg class="icon-send" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                    <svg class="icon-stop" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="suggestion-row" id="suggestion-row" role="group" aria-label="Quick workflows">
+            <button type="button" class="suggestion-chip" data-prompt="Create an instant GST quote for an Innova Crysta from Mumbai Airport to Lonavala, 2 days, 520 km, chauffeur driven">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h16v20l-4-2-4 2-4-2-4 2V2z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+              <span>Instant quote</span>
+            </button>
+            <button type="button" class="suggestion-chip" data-prompt="Match FASTag toll and e-challan ₹1,200 on MH-02-HV-4589 from 14 Oct at 16:42 to the exact booking and post to ledger">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span>FASTag matcher</span>
+            </button>
+            <button type="button" class="suggestion-chip" data-prompt="Draft a self-drive rental agreement for Booking #FLT-2841 with KYC checklist, deposit terms, and signature block">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+              <span>Rental agreement</span>
+            </button>
+            <button type="button" class="suggestion-chip" data-prompt="Compare Mumbai, Delhi, and Bengaluru branch performance and utilization forecast for this quarter">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v-4M12 15V7M17 15v-6"/></svg>
+              <span>Branch comparison</span>
+            </button>
+            <button type="button" class="suggestion-chip" data-prompt="Generate an immutable sequential GST invoice preview with 5% and 18% CGST + SGST math and TDS 194C check">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              <span>GST invoice</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Conversation Stream -->
+        <div class="thread-stream" id="thread-stream" hidden>
+          <div class="thread-inner" id="thread-inner"></div>
+        </div>
+      </section>
+
+      <!-- Docked Composer Slot (active during conversation) -->
+      <div class="composer-dock" id="composer-dock" hidden>
+        <div class="composer-dock-inner" id="composer-dock-slot"></div>
+        <p class="composer-disclaimer">
+          Simulated Float Enterprise Max demo. All GST/TDS figures are calculated with exact decimal logic; confirm statutory filings with your CA.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <!-- 6-Tab Enterprise Operations Hub Modal -->
+  <div class="modal-scrim" id="ops-scrim" hidden>
+    <div class="modal modal-wide" id="ops-modal" role="dialog" aria-modal="true" aria-labelledby="ops-title">
+      <div class="modal-head">
+        <div class="modal-title-group">
+          <h2 id="ops-title">Enterprise Operations Hub</h2>
+          <span class="meta-tag">Owner · Unlimited vehicles &amp; branches</span>
+        </div>
+        <button type="button" class="icon-btn" id="ops-close" aria-label="Close Operations Hub">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="tabs" id="ops-tabs" role="tablist" aria-label="Operations sections"></div>
+      <div class="modal-body" id="ops-body"></div>
+    </div>
+  </div>
+
+  <!-- Side Drawer for Audit Trail & MCP -->
+  <div class="scrim" id="drawer-scrim" hidden></div>
+  <aside class="drawer" id="audit-drawer" aria-label="Audit trail and MCP" hidden>
+    <div class="modal-head">
+      <h2>Audit trail &amp; MCP</h2>
+      <button type="button" class="icon-btn" id="drawer-close" aria-label="Close drawer">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="audit-drawer-body"></div>
+  </aside>
+
+  <!-- Idle Purchase Popup (STRICTLY 2 buttons: "Buy Float" and "Not Now") -->
+  <div class="modal-scrim buy-scrim" id="buy-scrim" hidden>
+    <div class="modal buy-modal" id="buy-modal" role="dialog" aria-modal="true" aria-labelledby="buy-title" aria-describedby="buy-desc">
+      <div class="buy-head">
+        <div class="buy-brand-row">
+          <img src="assets/float-logo.png" alt="" width="24" height="24" />
+          <span>Float Enterprise Max · Perpetual license</span>
+        </div>
+        <h2 class="buy-title" id="buy-title">Own Float Enterprise Max for your car rental company forever</h2>
+        <p class="buy-desc" id="buy-desc">
+          Stop paying per-car or per-seat SaaS fees. Run unlimited branches, vehicles, and counter staff on your own machines with zero cloud lockouts.
+        </p>
+      </div>
+
+      <div class="buy-price-row">
+        <div>
+          <span class="buy-price">₹18,00,000</span>
+          <span class="buy-price-note">One-time payment · 18 lakh rupees</span>
+        </div>
+        <span class="buy-meta">Perpetual license</span>
+      </div>
+
+      <ul class="buy-list">
+        <li>Unlimited vehicles, branches, and counter, wash-bay, and accounting seats</li>
+        <li>64-worker Multi-Desk Branch LAN server with fixed-desk IP session binding</li>
+        <li>Exact decimal GST/TDS invoicing, FASTag matcher, DPDP Act 2023 tools, and JSON audit trail</li>
+        <li>MCP telematics/ERP pipelines, operator-confirmed desktop AI, and offline Ollama support</li>
+      </ul>
+
+      <div class="buy-actions">
+        <a id="buy-float-btn" class="btn-buy-primary" href="mailto:info.novaforge.2026@gmail.com">Buy Float</a>
+        <button type="button" id="not-now-btn" class="btn-buy-secondary">Not Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
